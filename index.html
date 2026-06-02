@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>人工智能与智能科学发展交互全景图</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="title-block">
+      <h1>人工智能与智能科学发展交互全景图</h1>
+      <p>1930s-2020s：符号主义、连接主义、统计学习、强化决策、大模型推理与具身智能体</p>
+    </div>
+    <div class="toolbar" aria-label="图谱工具栏">
+      <input id="search" type="search" placeholder="搜索算法/模型/关键词，如 DeepSeek、Transformer、Mamba、PPO、因果">
+      <button id="zoomIn" type="button">放大</button>
+      <button id="zoomOut" type="button">缩小</button>
+      <button id="reset" type="button">复位</button>
+      <button id="fit" type="button">适应全图</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="left" aria-label="图谱控制">
+      <section class="card">
+        <h2>交互导航说明</h2>
+        <p>鼠标滚轮缩放，按住鼠标拖拽平移画布。点击任意节点，系统会高亮流向该节点的前置来源线与后续影响支流。</p>
+      </section>
+
+      <section class="card">
+        <h2>核心算法族筛选</h2>
+        <div id="filters" class="filters"></div>
+      </section>
+
+      <section class="card">
+        <h2>演进纽带图例</h2>
+        <div class="legend-row"><span class="line-sample"></span>直接继承 / 技术改良</div>
+        <div class="legend-row"><span class="line-sample dash"></span>跨领域启发 / 强力波及</div>
+        <div class="legend-row"><span class="line-sample dot"></span>多源融合 / 范式汇聚</div>
+        <div class="legend-row"><span class="line-sample curve"></span>范式复兴 / 历史周期回归</div>
+      </section>
+
+      <section class="card">
+        <h2>宏观发展脉络</h2>
+        <p>全图纵向划分为 12 个核心研究车道，从底层数理逻辑、脑科学硬核约束，横向跨越近百年的发展波峰与低谷，收敛于当下的预训练大模型、强化学习慢思考推理与具身智能体。</p>
+      </section>
+    </aside>
+
+    <div class="resize-handle resize-left" data-resize-panel="left" role="separator" aria-label="调整左侧栏宽度"></div>
+
+    <main id="stageWrap" aria-label="交互式 SVG 图谱">
+      <svg id="map" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="人工智能发展全景图"></svg>
+      <div class="hint">鼠标滚轮缩放 · 拖拽移动 · 点击节点追踪上下游演进关系</div>
+    </main>
+
+    <div class="resize-handle resize-right" data-resize-panel="right" role="separator" aria-label="调整右侧栏宽度"></div>
+
+    <aside class="right" aria-label="节点详情">
+      <section class="card" id="detail">
+        <h2>节点深度详情</h2>
+        <p class="empty">点击全景图中任意算法或模型节点，此处将展开其技术内涵、前置依赖脉络及跨学科影响。支持缩放定位。</p>
+      </section>
+
+      <section class="card">
+        <h2>智能科学范式演进</h2>
+        <p>
+          <span class="pill">控制论反馈 -> 符号推理</span>
+          <span class="pill">专家规则 -> 统计机器学习</span>
+          <span class="pill">手工特征工程 -> 深度表示学习</span>
+          <span class="pill">监督回归 -> 自监督大统一预训练</span>
+          <span class="pill">单模态文本 -> 多模态原生世界模拟</span>
+          <span class="pill">静态模型 -> 具身协同 Agent 系统</span>
+          <span class="pill">短语续写 -> RL 长链思维</span>
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>搜索高亮命中结果</h2>
+        <div id="results" class="miniList">输入关键词可精准过滤。</div>
+      </section>
+    </aside>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

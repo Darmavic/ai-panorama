@@ -1,0 +1,12 @@
+{
+  "name": "ai-panorama-site",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "node tools/serve.js",
+    "check": "node --check js/data.js && node --check js/app.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.60.0"
+  }
+}

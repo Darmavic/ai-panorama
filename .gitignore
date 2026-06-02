@@ -1,0 +1,4 @@
+node_modules/
+tmp-chrome-*/
+*.log
+render-check.png
